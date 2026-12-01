@@ -5,7 +5,7 @@
 JustTheTooltipSources = {
 version = 2,
 build = "1.60.1.71139",
-made = "2026-11-27",
+made = "2026-12-01",
 npcs = {
 [36]="Harvest Golem|11|12|0|40||47|68",
 [38]="Defias Thug|3|4|0|12||53|46",
