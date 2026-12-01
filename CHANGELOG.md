@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1
+
+- We've added a Changelogs tab to the settings window (the note icon at the end of the icon row): the latest changes to each of our addons you have installed.
+
 ## 2.1.0
 
 - A new settings window in the game's own Settings design, the same with any UI installed: the pages down the left (Position, Look, Show, Lines, Profiles, Status), gold setting names with the game's checkboxes, sliders (with arrows) and buttons, white section headings, a search box that jumps to any setting. Hover a setting for what it does.
