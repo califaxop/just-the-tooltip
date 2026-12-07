@@ -154,6 +154,54 @@ function I.OnSpell(tip, data, aura)
 end
 function I.OnAura(tip, data) I.OnSpell(tip, data, true) end
 
+-- (2.1.2) A macro on an action button: the game shows its spell's (or item's) tooltip as the
+-- macro's, so the Spell and Item post-calls don't run for it and no ID was added. The macro is read
+-- from the button's action (GetActionInfo, then GetMacroSpell, else GetMacroItem): "spell" or
+-- "item" and its ID, or nil (not a macro, nothing to show, or the game won't say).
+function I.MacroTarget(slot)
+  if type(slot) ~= "number" or type(GetActionInfo) ~= "function" then return nil end
+  local ok, kind, index = pcall(GetActionInfo, slot)
+  if not (ok and kind == "macro" and Readable(index)) then return nil end
+  if type(GetMacroSpell) == "function" then
+    -- (now: the spell's ID; older clients: name, rank, ID)
+    local r = { pcall(GetMacroSpell, index) }
+    if r[1] then
+      local id = (type(r[2]) == "number" and r[2]) or (type(r[4]) == "number" and r[4]) or nil
+      if id and Readable(id) and id > 0 then return "spell", id end
+    end
+  end
+  if type(GetMacroItem) == "function" then
+    local ok2, _, link = pcall(GetMacroItem, index)
+    local id = ok2 and Readable(link) and type(link) == "string" and tonumber(link:match("item:(%d+)")) or nil
+    if id and id > 0 then return "item", id end
+  end
+  return nil
+end
+-- the action slot of the button the tooltip is for: Blizzard's bars (.action) and bar addons'
+-- (LibActionButton's ._state_action, or the secure "action" attribute)
+function I.ActionOf(owner)
+  if type(owner) ~= "table" then return nil end
+  local a = owner.action
+  if type(a) ~= "number" then a = owner._state_action end
+  if type(a) ~= "number" and owner.GetAttribute then
+    local ok, v = pcall(owner.GetAttribute, owner, "action")
+    a = ok and tonumber(v) or nil
+  end
+  return type(a) == "number" and a or nil
+end
+function I.OnMacro(tip, slot)
+  local kind, id = I.MacroTarget(slot or I.ActionOf(tip.GetOwner and tip:GetOwner()))
+  if not kind then return false end
+  local detail = ns.Detail()
+  local n = tip:NumLines()
+  if kind == "spell" then
+    if detail or ns.Shows("spellId", tip) then Run("spellId", AddID, tip, "Spell ID", id, detail) end
+  elseif detail or ns.Shows("itemId", tip) then
+    Run("itemId", AddID, tip, "Item ID", id, detail)
+  end
+  return tip:NumLines() ~= n
+end
+
 ---------------------------------------------------------------------------
 -- Units
 ---------------------------------------------------------------------------
@@ -232,6 +280,16 @@ function I.Hook()
   on(T.Item, I.OnItem)
   on(T.Spell, I.OnSpell)
   on(T.UnitAura, I.OnAura)    -- buffs and debuffs: their spell ID
+  on(T.Macro, function(tip) I.OnMacro(tip) end)   -- (2.1.2) a macro's spell or item: its ID
+  -- (2.1.2) and from SetAction itself, where a macro's tooltip comes without a macro post-call
+  -- (added once either way: an ID already on the tooltip isn't added again)
+  if hooksecurefunc and GameTooltip and GameTooltip.SetAction then
+    hooksecurefunc(GameTooltip, "SetAction", function(tip, slot)
+      if not (ns.db and ns.IsOurs(tip)) then return end
+      local ok, added = pcall(I.OnMacro, tip, slot)
+      if ok and added and tip.Show then tip:Show() end   -- (sized to the new line)
+    end)
+  end
   on(T.Unit, I.OnUnit)
   on(T.Corpse, I.OnWorldThing)
   on(T.Object, I.OnWorldThing)

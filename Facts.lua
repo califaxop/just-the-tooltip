@@ -228,6 +228,9 @@ F.APIS = {
   { "C_Texture.GetAtlasInfo", "source icons", VERIFIED },
   { "C_Timer.After", "the placement check", VERIFIED },
   { "issecretvalue", "values the game hides", VERIFIED },
+  { "GetActionInfo", "a macro's ID (what's on the button)", DOCS },
+  { "GetMacroSpell", "a macro's spell ID", DOCS },
+  { "GetMacroItem", "a macro's item ID", DOCS },
 }
 function F.ApiLines()
   local L, missing = {}, 0

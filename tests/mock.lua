@@ -131,7 +131,13 @@ TooltipDataProcessor = { calls = {}, AddTooltipPostCall = function(kind, fn)
   TooltipDataProcessor.calls[kind] = TooltipDataProcessor.calls[kind] or {}
   table.insert(TooltipDataProcessor.calls[kind], fn)
 end }
-Enum = { TooltipDataType = { Item = 0, Spell = 1, Unit = 2, Corpse = 3, Object = 4, UnitAura = 7 } }
+Enum = { TooltipDataType = { Item = 0, Spell = 1, Unit = 2, Corpse = 3, Object = 4, UnitAura = 7, Macro = 25 } }
+-- action buttons and macros: MOCK.actions[slot] = { kind, id }; MOCK.macros[index] = { spell = id } or { item = link }
+MOCK.actions, MOCK.macros = {}, {}
+GetActionInfo = function(slot) local a = MOCK.actions[slot]; if a then return a[1], a[2] end end
+GetMacroSpell = function(i) local m = MOCK.macros[i]; return m and m.spell end
+GetMacroItem = function(i) local m = MOCK.macros[i]; if m and m.item then return "Item", m.item end end
+GameTooltip.SetAction = function(s, slot) s._action = slot end
 function MOCK.Post(kind, tip, data) for _, fn in ipairs(TooltipDataProcessor.calls[kind] or {}) do fn(tip, data) end end
 function MOCK.Update(dt) for _, f in ipairs(MOCK.updaters or {}) do if f._shown and f._scripts.OnUpdate then f._scripts.OnUpdate(f, dt or 0.05) end end end
 function MOCK.Fire(event, ...)

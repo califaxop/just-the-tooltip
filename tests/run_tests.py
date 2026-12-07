@@ -90,6 +90,43 @@ def _():
     assert(T:NumLines() == 5 and GameTooltipTextLeft5._text:find("Spell ID: 77", 1, true))
     """
 
+@test("2.1.2: a macro on an action button: its spell's or item's ID (from the macro post-call or SetAction), once")
+def _():
+    """
+    local T = GameTooltip
+    NS.db.ids = true
+    MOCK.actions = { [5] = { "macro", 3 }, [6] = { "macro", 4 }, [7] = { "spell", 8050 }, [8] = { "macro", 9 } }
+    MOCK.macros = { [3] = { spell = 8053 }, [4] = { item = "|cffffffff|Hitem:6948::::::::|h[Hearthstone]|h|r" } }
+    local button = { action = 5 }
+    -- the macro post-call: the button's macro, its spell
+    T:ClearLines(); T:SetOwner(button); T:AddLine("Flame Shock")
+    MOCK.Post(Enum.TooltipDataType.Macro, T, {})
+    assert(T:NumLines() == 2 and GameTooltipTextLeft2._text:find("Spell ID: 8053", 1, true), "the macro's spell")
+    -- SetAction after it: not twice
+    T:SetAction(5)
+    assert(T:NumLines() == 2, "once")
+    -- SetAction alone (no macro post-call): an item macro
+    T:ClearLines(); T:AddLine("Hearthstone"); T:SetAction(6)
+    assert(T:NumLines() == 2 and GameTooltipTextLeft2._text:find("Item ID: 6948", 1, true), "the macro's item")
+    -- not a macro (the spell post-call does it), a macro with nothing, no action: nothing
+    T:ClearLines(); T:AddLine("x"); T:SetAction(7); T:SetAction(8); T:SetAction(99)
+    T:SetOwner({}); MOCK.Post(Enum.TooltipDataType.Macro, T, {})
+    assert(T:NumLines() == 1, "nothing added")
+    -- LibActionButton's slot, and the IDs setting off
+    T:ClearLines(); T:SetOwner({ _state_action = 5 }); T:AddLine("x")
+    MOCK.Post(Enum.TooltipDataType.Macro, T, {})
+    assert(T:NumLines() == 2, "bar addons' buttons")
+    NS.db.ids = false
+    T:ClearLines(); T:AddLine("x"); T:SetAction(5)
+    assert(T:NumLines() == 1, "IDs off: none")
+    -- an older client's GetMacroSpell (name, rank, ID)
+    NS.db.ids = true
+    local g = GetMacroSpell; GetMacroSpell = function() return "Flame Shock", "Rank 4", 8053 end
+    T:ClearLines(); T:AddLine("x"); T:SetAction(5)
+    GetMacroSpell = g
+    assert(T:NumLines() == 2 and GameTooltipTextLeft2._text:find("8053", 1, true), "name, rank, ID")
+    """
+
 # ---------------------------------------------------------------------------------------------
 # Item level
 # ---------------------------------------------------------------------------------------------
