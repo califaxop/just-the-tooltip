@@ -134,7 +134,9 @@ end }
 Enum = { TooltipDataType = { Item = 0, Spell = 1, Unit = 2, Corpse = 3, Object = 4, UnitAura = 7, Macro = 25 } }
 -- action buttons and macros: MOCK.actions[slot] = { kind, id }; MOCK.macros[index] = { spell = id } or { item = link }
 MOCK.actions, MOCK.macros = {}, {}
-GetActionInfo = function(slot) local a = MOCK.actions[slot]; if a then return a[1], a[2] end end
+GetActionInfo = function(slot) local a = MOCK.actions[slot]; if a then return a[1], a[2], a[3] end end
+GetActionText = function(slot) local a = MOCK.actions[slot]; return a and a.name end
+GetMacroIndexByName = function(name) for i, m in pairs(MOCK.macros) do if m.name == name then return i end end return 0 end
 GetMacroSpell = function(i) local m = MOCK.macros[i]; return m and m.spell end
 GetMacroItem = function(i) local m = MOCK.macros[i]; if m and m.item then return "Item", m.item end end
 GameTooltip.SetAction = function(s, slot) s._action = slot end

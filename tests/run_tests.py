@@ -127,6 +127,34 @@ def _():
     assert(T:NumLines() == 2 and GameTooltipTextLeft2._text:find("8053", 1, true), "name, rank, ID")
     """
 
+
+@test("2.1.2 (test 2): a macro as newer clients give it (its spell or item ID, subType), or found by its name; /jtt macro says what the game gave")
+def _():
+    """
+    local T = GameTooltip
+    NS.db.ids = true
+    -- GetActionInfo gives the macro's spell (or item) itself
+    MOCK.actions = { [1] = { "macro", 8042, "spell" }, [2] = { "macro", 6948, "item" },
+      [3] = { "macro", 8042, "", name = "Shock" }, [4] = { "macro", 0, "", name = "Nothing" } }
+    MOCK.macros = { [130] = { name = "Shock", spell = 8044 }, [131] = { name = "Nothing" } }
+    T:ClearLines(); T:AddLine("Earth Shock"); T:SetAction(1)
+    assert(T:NumLines() == 2 and GameTooltipTextLeft2._text:find("Spell ID: 8042", 1, true), "subType spell")
+    T:ClearLines(); T:AddLine("Hearthstone"); T:SetAction(2)
+    assert(T:NumLines() == 2 and GameTooltipTextLeft2._text:find("Item ID: 6948", 1, true), "subType item")
+    -- no subType: the macro by the button's text, not the number given
+    T:ClearLines(); T:AddLine("Earth Shock"); T:SetAction(3)
+    assert(T:NumLines() == 2 and GameTooltipTextLeft2._text:find("Spell ID: 8044", 1, true), "by name: macro 130")
+    -- /jtt macro: the steps
+    PRINTS = {}; SlashCmdList.JUSTTHETOOLTIP("macro")
+    local out = table.concat(PRINTS, " | ")
+    assert(out:find("from SetAction; slot 3", 1, true) and out:find("GetActionInfo: macro, 8042, ", 1, true)
+      and out:find("button text Shock; macro 130; GetMacroSpell 8044", 1, true) and out:find("result: GetMacroSpell; ID line added: true", 1, true), out)
+    -- a macro showing nothing: says so
+    T:ClearLines(); T:AddLine("x"); T:SetAction(4)
+    PRINTS = {}; SlashCmdList.JUSTTHETOOLTIP("macro")
+    assert(T:NumLines() == 1 and table.concat(PRINTS, " "):find("the macro shows nothing", 1, true))
+    """
+
 # ---------------------------------------------------------------------------------------------
 # Item level
 # ---------------------------------------------------------------------------------------------

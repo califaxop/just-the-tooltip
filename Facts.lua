@@ -229,6 +229,8 @@ F.APIS = {
   { "C_Timer.After", "the placement check", VERIFIED },
   { "issecretvalue", "values the game hides", VERIFIED },
   { "GetActionInfo", "a macro's ID (what's on the button)", DOCS },
+  { "GetActionText", "a macro's name (what's on the button)", DOCS },
+  { "GetMacroIndexByName", "a macro by its name", DOCS },
   { "GetMacroSpell", "a macro's spell ID", DOCS },
   { "GetMacroItem", "a macro's item ID", DOCS },
 }

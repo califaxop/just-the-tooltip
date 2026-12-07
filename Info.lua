@@ -155,26 +155,54 @@ end
 function I.OnAura(tip, data) I.OnSpell(tip, data, true) end
 
 -- (2.1.2) A macro on an action button: the game shows its spell's (or item's) tooltip as the
--- macro's, so the Spell and Item post-calls don't run for it and no ID was added. The macro is read
--- from the button's action (GetActionInfo, then GetMacroSpell, else GetMacroItem): "spell" or
--- "item" and its ID, or nil (not a macro, nothing to show, or the game won't say).
-function I.MacroTarget(slot)
-  if type(slot) ~= "number" or type(GetActionInfo) ~= "function" then return nil end
-  local ok, kind, index = pcall(GetActionInfo, slot)
-  if not (ok and kind == "macro" and Readable(index)) then return nil end
-  if type(GetMacroSpell) == "function" then
-    -- (now: the spell's ID; older clients: name, rank, ID)
-    local r = { pcall(GetMacroSpell, index) }
-    if r[1] then
-      local id = (type(r[2]) == "number" and r[2]) or (type(r[4]) == "number" and r[4]) or nil
-      if id and Readable(id) and id > 0 then return "spell", id end
+-- macro's, so the Spell and Item post-calls don't run for it and no ID was added. What's on the
+-- button is read from GetActionInfo: newer clients give a macro's spell or item there directly
+-- ("macro", ID, subType "spell" / "item"); else the macro is found (by the button's text, its name,
+-- or the number GetActionInfo gave) and asked: GetMacroSpell, else GetMacroItem. Returns "spell" or
+-- "item" and its ID, or nil (not a macro, nothing to show, or the game won't say). (test 2) What
+-- each step returned is kept for /jtt macro.
+local function Num(v) return Readable(v) and type(v) == "number" and v > 0 and v or nil end
+local function MacroSpell(index)
+  if type(GetMacroSpell) ~= "function" then return nil end
+  -- (now: the spell's ID; older clients: name, rank, ID)
+  local r = { pcall(GetMacroSpell, index) }
+  if not r[1] then return nil end
+  return Num(r[2]) or Num(r[4])
+end
+local function MacroItem(index)
+  if type(GetMacroItem) ~= "function" then return nil end
+  local ok, _, link = pcall(GetMacroItem, index)
+  return ok and Readable(link) and type(link) == "string" and Num(tonumber(link:match("item:(%d+)"))) or nil
+end
+function I.MacroTarget(slot, seen)
+  seen = seen or {}
+  seen.slot = slot
+  if type(slot) ~= "number" or type(GetActionInfo) ~= "function" then seen.why = "no action slot"; return nil end
+  local ok, kind, id, sub = pcall(GetActionInfo, slot)
+  seen.kind, seen.id, seen.sub = ok and kind, ok and id, ok and sub
+  if not (ok and kind == "macro") then seen.why = "not a macro"; return nil end
+  if sub == "spell" and Num(id) then seen.why = "GetActionInfo: spell"; return "spell", id end
+  if sub == "item" and Num(id) then seen.why = "GetActionInfo: item"; return "item", id end
+  -- the macro itself: by name (the button's text), else the number given
+  local index
+  if type(GetActionText) == "function" and type(GetMacroIndexByName) == "function" then
+    local okT, name = pcall(GetActionText, slot)
+    seen.name = okT and Readable(name) and name or nil
+    if type(seen.name) == "string" and seen.name ~= "" then
+      local okI, n = pcall(GetMacroIndexByName, seen.name)
+      index = okI and Num(n) or nil
     end
   end
-  if type(GetMacroItem) == "function" then
-    local ok2, _, link = pcall(GetMacroItem, index)
-    local id = ok2 and Readable(link) and type(link) == "string" and tonumber(link:match("item:(%d+)")) or nil
-    if id and id > 0 then return "item", id end
-  end
+  index = index or Num(id)
+  seen.index = index
+  if not index then seen.why = "macro not found"; return nil end
+  local spell = MacroSpell(index)
+  seen.spell = spell
+  if spell then seen.why = "GetMacroSpell"; return "spell", spell end
+  local item = MacroItem(index)
+  seen.item = item
+  if item then seen.why = "GetMacroItem"; return "item", item end
+  seen.why = "the macro shows nothing"
   return nil
 end
 -- the action slot of the button the tooltip is for: Blizzard's bars (.action) and bar addons'
@@ -189,8 +217,10 @@ function I.ActionOf(owner)
   end
   return type(a) == "number" and a or nil
 end
-function I.OnMacro(tip, slot)
-  local kind, id = I.MacroTarget(slot or I.ActionOf(tip.GetOwner and tip:GetOwner()))
+function I.OnMacro(tip, slot, from)
+  local seen = { from = from or "macro post-call", at = GetTime and GetTime() }
+  I.macroSeen = seen
+  local kind, id = I.MacroTarget(slot or I.ActionOf(tip.GetOwner and tip:GetOwner()), seen)
   if not kind then return false end
   local detail = ns.Detail()
   local n = tip:NumLines()
@@ -199,7 +229,21 @@ function I.OnMacro(tip, slot)
   elseif detail or ns.Shows("itemId", tip) then
     Run("itemId", AddID, tip, "Item ID", id, detail)
   end
-  return tip:NumLines() ~= n
+  seen.added = tip:NumLines() ~= n
+  return seen.added
+end
+-- (test 2) /jtt macro: what the last macro tooltip gave, step by step
+function I.MacroLines()
+  local s = I.macroSeen
+  if not s then return { "no macro tooltip seen yet: hover a macro on your bars, then type /jtt macro" } end
+  local function v(x) return x == nil and "nil" or tostring(x) end
+  return {
+    format("last: from %s; slot %s", v(s.from), v(s.slot)),
+    format("GetActionInfo: %s, %s, %s", v(s.kind), v(s.id), v(s.sub)),
+    format("button text %s; macro %s; GetMacroSpell %s; GetMacroItem %s", v(s.name), v(s.index), v(s.spell), v(s.item)),
+    format("result: %s; ID line added: %s%s", v(s.why), v(s.added),
+      s.dataType ~= nil and format("; tooltip data type %s, id %s", v(s.dataType), v(s.dataId)) or ""),
+  }
 end
 
 ---------------------------------------------------------------------------
@@ -280,13 +324,17 @@ function I.Hook()
   on(T.Item, I.OnItem)
   on(T.Spell, I.OnSpell)
   on(T.UnitAura, I.OnAura)    -- buffs and debuffs: their spell ID
-  on(T.Macro, function(tip) I.OnMacro(tip) end)   -- (2.1.2) a macro's spell or item: its ID
+  on(T.Macro, function(tip, data)                 -- (2.1.2) a macro's spell or item: its ID
+    local added = I.OnMacro(tip, nil, "macro post-call")
+    if I.macroSeen and type(data) == "table" then I.macroSeen.dataType, I.macroSeen.dataId = data.type, data.id end
+    return added
+  end)
   -- (2.1.2) and from SetAction itself, where a macro's tooltip comes without a macro post-call
   -- (added once either way: an ID already on the tooltip isn't added again)
   if hooksecurefunc and GameTooltip and GameTooltip.SetAction then
     hooksecurefunc(GameTooltip, "SetAction", function(tip, slot)
       if not (ns.db and ns.IsOurs(tip)) then return end
-      local ok, added = pcall(I.OnMacro, tip, slot)
+      local ok, added = pcall(I.OnMacro, tip, slot, "SetAction")
       if ok and added and tip.Show then tip:Show() end   -- (sized to the new line)
     end)
   end

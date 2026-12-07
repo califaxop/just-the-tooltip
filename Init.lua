@@ -118,6 +118,8 @@ SlashCmdList.JUSTTHETOOLTIP = function(msg)
     local rest = (msg or ""):match("^%s*%S+%s*(.-)%s*$") or ""
     local id = tonumber(rest:match("item:(%d+)")) or tonumber(rest)
     for _, l in ipairs(ns.Sources.Explain(id)) do ns.Print(l) end
+  elseif cmd == "macro" then
+    for _, l in ipairs(ns.Info.MacroLines()) do ns.Print(l) end
   elseif cmd == "compat" then
     for _, l in ipairs(ns.CompatLines()) do ns.Print(l) end
   elseif cmd == "report" then

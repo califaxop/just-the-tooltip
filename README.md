@@ -34,6 +34,7 @@ Put the tooltip by your cursor so you never have to look down to the corner of t
 | `/jtt source <item>` | Every source known for an item (shift-click it in), where it was learned and how far to trust it |
 | `/jtt compat` | Other tooltip addons and the integrations' versions, and whether anything moves tooltips after Just the Tooltip! places them |
 | `/jtt lifecycle` | The last tooltips: where each was placed, what it showed, and what closed it |
+| `/jtt macro` | The last macro tooltip: what the game said was on the button, and whether an ID was added |
 | `/jtt api` | Every game function Just the Tooltip! uses: present on this client or not, and how far it's verified |
 | `/jtt report` | Bugs & Feedback: the form's link and a line to paste into it |
 

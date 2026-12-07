@@ -79,7 +79,7 @@ values become nil. Since 1.8.0, each information category lists the functions it
 | `C_Texture.GetAtlasInfo(atlas)` | source icons, with a texture fallback | Verified in WoW Forever |
 | `UnitFactionGroup("player")` | faction filter for quests and vendors | Verified in WoW Forever |
 | `issecretvalue` | secret values | Verified in WoW Forever (present on the client) |
-| `GetActionInfo`, `GetMacroSpell`, `GetMacroItem`; `Enum.TooltipDataType.Macro`, `GameTooltip:SetAction` | 2.1.2: a macro's spell or item ID (the button's action: `.action`, LibActionButton's `._state_action`, or the "action" attribute) | Verified by documentation; each used only when present. Offline tests only; in-game check pending (2.1.2 test build) |
+| `GetActionInfo` (and its subType: a macro's spell or item ID on newer clients), `GetActionText`, `GetMacroIndexByName`, `GetMacroSpell`, `GetMacroItem`; `Enum.TooltipDataType.Macro`, `GameTooltip:SetAction` | 2.1.2: a macro's spell or item ID (the button's action: `.action`, LibActionButton's `._state_action`, or the "action" attribute); `/jtt macro` shows what each returned for the last macro tooltip | Verified by documentation; each used only when present. Offline tests only; in-game check pending (2.1.2 test build) |
 
 ## Testing an API in game
 
