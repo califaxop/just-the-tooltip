@@ -3,6 +3,7 @@
 ## 2.1.2
 
 - We've fixed Spell IDs and Item IDs missing on macros on your action bars: a macro's tooltip now shows the ID of the spell or item it casts or uses.
+- `/jtt macro`: what the game said about the last macro you hovered, for bug reports.
 
 ## 2.1.1
 
