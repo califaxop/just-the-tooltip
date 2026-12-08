@@ -4,8 +4,8 @@
 -- Drop chances: CMaNGOS Classic-DB (Classic 1.12 rates), GPLv3, https://github.com/cmangos/classic-db.
 JustTheTooltipSources = {
 version = 2,
-build = "1.60.1.71139",
-made = "2026-12-01",
+build = "1.60.1.71309",
+made = "2026-12-08",
 npcs = {
 [36]="Harvest Golem|11|12|0|40||47|68",
 [38]="Defias Thug|3|4|0|12||53|46",
