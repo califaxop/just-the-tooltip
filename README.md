@@ -48,6 +48,7 @@ New versions come out every **Wednesday at 12:00 UTC** (8 PM Philippine time, 8 
 Found a bug, have feedback or want a feature? Click **Bugs & Feedback** at the top right of the settings window (or type `/jtt report`): it gives you the form's link and, for a bug, a line to paste into it with everything we need. Or [open an issue](https://github.com/califaxop/just-the-tooltip/issues/new/choose) directly: there's a short form for each.
 
 ## Recent changes
+- **2.1.4:** We've fixed the addon's description at the top of the settings window running under the search box when several of our addons are installed: it now stops short of it, in a smaller font on two lines when it's long.
 - **2.1.3:** We've replaced "the game's" with Blizzard in the settings and chat (Position: Blizzard (Default), bottom right; Look: Style: Blizzard; Lines: Blizzard's column).
 - **2.1.2:** Macros on your action bars show the Spell ID or Item ID of what they cast or use.
 - **2.1.1:** We've added a Changelogs tab to the settings window (the note icon at the end of the icon row): the latest changes to each of our addons you have installed.
