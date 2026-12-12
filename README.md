@@ -5,8 +5,8 @@
 Put the tooltip by your cursor so you never have to look down to the corner of the screen, or park it anywhere you like. Add item and spell IDs, item level, who a unit is targeting and a cleaner look, without bloat.
 
 ## Highlights
-- **Position:** the Blizzard (Default) spot, **following your cursor** (below-right, below-left, above-right or above-left, at the distance you choose), or your own spot anywhere on screen.
-- **Cursor for the world only (optional):** units and objects follow your cursor, while action bars and buttons keep the Blizzard (Default) spot.
+- **Position:** the Blizzard spot, **following your cursor** (below-right, below-left, above-right or above-left, at the distance you choose), or your own spot anywhere on screen.
+- **Cursor for the world only (optional):** units and objects follow your cursor, while action bars and buttons keep the Blizzard spot.
 - **IDs:** Item ID and Spell ID on items, spells, buffs and debuffs, and optionally NPC IDs on creatures (not added twice if another addon already shows them).
 - **Item level** on gear, and optionally how many of an item you have and what they sell for.
 - **Where gear comes from:** quest rewards, boss and elite drops (with the zone), vendors and chests for your faction, professions and world drops (with their levels), most useful first, up to three lines plus "+N more". Gear that only comes from random-loot chests just says so. The data comes with the download as a small companion addon, "Just the Tooltip!: Sources", that only loads the first time you hover gear. It's refreshed every week.
@@ -14,13 +14,13 @@ Put the tooltip by your cursor so you never have to look down to the corner of t
 - **Your way:** choose which lines show on Blizzard's tooltip, on chat links and on comparisons, put the lines on items in your own order, and keep several profiles (one per character if you like).
 - **Target line:** who a unit is targeting, with a red ">> You <<" when it's you.
 - **Health bar** under unit tooltips: keep it or turn it off.
-- **Look:** JTT style (a dark panel with a bronze border, FlareUI's when it's installed) or Blizzard (Default), a border in the item's quality or player's class color (NPCs: red hostile, yellow neutral, green friendly), and a size slider.
+- **Look:** JTT style (a dark panel with a bronze border, FlareUI's when it's installed) or Blizzard, a border in the item's quality or player's class color (NPCs: red hostile, yellow neutral, green friendly), and a size slider.
 - **No lingering:** tooltips vanish as soon as you stop hovering, in the world or on your unit frames (no fade).
 - **Combat (optional):** hide tooltips for things in the world during combat; hold Shift to see them.
 - **Plays well with others:** it changes Blizzard's tooltip rather than replacing it, so lines from Equip This!, Questie, What's Training and other addons still show.
 
 ## Quick start
-1. Install and play: it starts at the Blizzard (Default) spot with the extras on.
+1. Install and play: it starts at the Blizzard spot with the extras on.
 2. Type `/jtt`, set Position to "Follow my cursor" and hover "Hover to preview".
 
 ## Commands
@@ -28,7 +28,7 @@ Put the tooltip by your cursor so you never have to look down to the corner of t
 |---|---|
 | `/jtt` (or `/justthetooltip`) | Open settings |
 | `/jtt move` | Drag your own tooltip spot (right-click the box when done) |
-| `/jtt reset` | Tooltips back at the Blizzard (Default) spot |
+| `/jtt reset` | Tooltips back at the Blizzard spot |
 | `/jtt debug` | What the tooltip is doing right now |
 | `/jtt info` | Each kind of information: on or off, available on this client, how far it's verified, any errors |
 | `/jtt source <item>` | Every source known for an item (shift-click it in), where it was learned and how far to trust it |
@@ -48,7 +48,7 @@ New versions come out every **Wednesday at 12:00 UTC** (8 PM Philippine time, 8 
 Found a bug, have feedback or want a feature? Click **Bugs & Feedback** at the top right of the settings window (or type `/jtt report`): it gives you the form's link and, for a bug, a line to paste into it with everything we need. Or [open an issue](https://github.com/califaxop/just-the-tooltip/issues/new/choose) directly: there's a short form for each.
 
 ## Recent changes
-- **2.1.3:** We've called Blizzard's tooltip spot and look Blizzard (Default) in the settings and chat, rather than "the game's" (Position: Blizzard (Default) (bottom right); Look: Style: Blizzard (Default); Lines: the Blizzard (Default) column).
+- **2.1.3:** We've replaced "the game's" with Blizzard in the settings and chat (Position: Blizzard (Default), bottom right; Look: Style: Blizzard; Lines: Blizzard's column).
 - **2.1.2:** Macros on your action bars show the Spell ID or Item ID of what they cast or use.
 - **2.1.1:** We've added a Changelogs tab to the settings window (the note icon at the end of the icon row): the latest changes to each of our addons you have installed.
 - **2.1.0:** A new settings window in Blizzard's own Settings design (the same with any UI installed): pages down the left (Position, Look, Show, Lines, Profiles, Status), Blizzard's checkboxes, sliders and buttons, and a search box that jumps to any setting. The Bugs & Feedback window matches. JTT style on the tooltip itself still follows FlareUI and EllesmereUI. With several of the author's addons installed, each settings window shows them all as icon tabs at its top left: click one for its settings, in the same place.
@@ -67,7 +67,7 @@ Found a bug, have feedback or want a feature? Click **Bugs & Feedback** at the t
 - **1.3.0:** EllesmereUI style when EllesmereUI is installed: the JTT-style tooltip becomes its flat dark panel with a thin border (quality and class colours kept), and the settings window is painted by EllesmereUI's own skinning API (your theme, accent colour and font).
 - **1.2.0:** Where gear comes from on item tooltips: quest rewards, drops, vendors, chests and professions (Show, on by default). Comes with the companion addon "Just the Tooltip!: Sources", which loads only when you hover gear.
 - **1.1.0:** NPC borders by how they feel about you: red hostile, yellow neutral, green friendly, grey when someone else tagged it (Look, on by default). The health bar under unit tooltips can be turned off (Show). Fixed a tooltip sometimes staying on screen after you moved off a unit or your player frame (until you hovered something else). Loads after other tooltip addons so its placement wins, and says if one is also loaded. JTT style and the settings use Blizzard's tooltip border in bronze. New `/jtt debug` shows what the tooltip is doing, for bug reports.
-- **1.0.0:** First release: tooltip at the Blizzard (Default) spot, by your cursor or your own spot; Item ID / Spell ID, item level, target line, JTT style, tooltips that vanish the moment you stop hovering, and hiding in combat.
+- **1.0.0:** First release: tooltip at the Blizzard spot, by your cursor or your own spot; Item ID / Spell ID, item level, target line, JTT style, tooltips that vanish the moment you stop hovering, and hiding in combat.
 
 ## Credits
 Where gear comes from uses [QuestieDB](https://github.com/Questie/QuestieDB)'s WoW: Forever data (quest rewards, drops, vendors, chests), by the Questie team and contributors, under the GNU GPL v3; the "Just the Tooltip!: Sources" folder is GPL v3 too. Just the Tooltip! isn't made by or affiliated with Questie.

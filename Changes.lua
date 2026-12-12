@@ -3,7 +3,7 @@
 local _, ns = ...
 ns.Suite.Changes("Just the Tooltip!", {
   { "2.1.3", {
-    "We've called Blizzard's tooltip spot and look Blizzard (Default) in the settings and chat, rather than \"the game's\" (Position: Blizzard (Default) (bottom right); Look: Style: Blizzard (Default); Lines: the Blizzard (Default) column).",
+    "We've replaced \"the game's\" with Blizzard in the settings and chat (Position: Blizzard (Default), bottom right; Look: Style: Blizzard; Lines: Blizzard's column).",
   } },
   { "2.1.2", {
     "We've fixed Spell IDs and Item IDs missing on macros on your action bars: a macro's tooltip now shows the ID of the spell or item it casts or uses.",

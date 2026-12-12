@@ -11,7 +11,7 @@ local function PagePosition(_, R)
   R:Section("Position")
   local after = {} -- (greys out what doesn't apply to the choice)
   R:Selector("Tooltips go", 300, {
-    { "default", "Blizzard (Default) (bottom right)" },
+    { "default", "Blizzard (Default), bottom right" },
     { "cursor", "Follow my cursor" },
     { "custom", "My own spot" },
   }, S("anchor"), function()
@@ -22,7 +22,7 @@ local function PagePosition(_, R)
   preview:HookScript("OnEnter", function()
     GameTooltip_SetDefaultAnchor(GameTooltip, UIParent)
     GameTooltip:SetText("Just the Tooltip!")
-    GameTooltip:AddLine("Tooltips that use the Blizzard (Default) spot go here.", 1, 1, 1, true)
+    GameTooltip:AddLine("Tooltips that use the Blizzard spot go here.", 1, 1, 1, true)
     GameTooltip:Show()
   end)
   preview:HookScript("OnLeave", function() GameTooltip:Hide() end)
@@ -36,7 +36,7 @@ local function PagePosition(_, R)
       { "TOPLEFT", "Above and left of the cursor" },
     }, S("corner"), nil, "Which side of your cursor the tooltip sits on."),
     R:Selector("For", 300, { { "all", "Everything" }, { "world", "Only things in the world" } }, S("scope"), nil,
-      "Only things in the world: units and objects follow your cursor; action bars and the like keep the Blizzard (Default) spot."),
+      "Only things in the world: units and objects follow your cursor; action bars and the like keep the Blizzard spot."),
     R:Slider("Distance sideways", 0, 80, 1, S("offX"), px, nil, nil, 1),
     (R:Slider("Distance up / down", 0, 80, 1, S("offY"), px, nil, nil, 1)), -- (its row isn't one of them)
   }
@@ -56,7 +56,7 @@ end
 
 local function PageLook(_, R)
   R:Section("Look")
-  R:Selector("Style", 300, { { "addon", "JTT style" }, { "blizzard", "Blizzard (Default)" } }, S("look"), Changed,
+  R:Selector("Style", 300, { { "addon", "JTT style" }, { "blizzard", "Blizzard" } }, S("look"), Changed,
     "JTT style: a dark panel with a bronze border (FlareUI's when it's installed, EllesmereUI's panel when it is).")
   R:Check("Border colour", S("colorBorder"), Changed, "In the item's quality / the player's class colour.")
   R:Check("NPCs too", S("colorNPC"), Changed, "Red hostile, yellow neutral, green friendly (grey if tapped).", true)
@@ -84,7 +84,7 @@ end
 
 local function PageLines(p, R)
   R:Section("Where each line shows")
-  local COLS = { { "main", "Blizzard (Default)", 0 }, { "ref", "Chat links", 100 }, { "compare", "Comparisons", 200 } }
+  local COLS = { { "main", "Blizzard's", 0 }, { "ref", "Chat links", 100 }, { "compare", "Comparisons", 200 } }
   local hy = R:Space(18)
   for _, c in ipairs(COLS) do
     local h = UI.Note(p, c[2]); h:SetPoint("TOP", p, "TOPLEFT", R.ctrl + c[3] + 15, hy)
@@ -99,7 +99,7 @@ local function PageLines(p, R)
       end
     end
   end
-  R:Note("Blizzard (Default): bags, bars, units, everything at your cursor or spot. Chat links: items and spells you click in chat. Comparisons: the tooltips beside an item that compare it with yours. A line turned off under Show is off everywhere.")
+  R:Note("Blizzard's: bags, bars, units, everything at your cursor or spot. Chat links: items and spells you click in chat. Comparisons: the tooltips beside an item that compare it with yours. A line turned off under Show is off everywhere.")
 
   R:Section("Order of the lines on items")
   local NAMES = { itemLevel = "Item level", sources = "Where gear comes from", itemId = "Item ID", itemValue = "How many you have" }
@@ -163,15 +163,15 @@ local function PageStatus(_, R)
   R:Note("/jtt info: each kind of information and its state.  /jtt compat: other addons.  /jtt lifecycle: the last tooltips.  /jtt api: the game functions used.  /jtt source <item>: where an item comes from.  /jtt report: the bug report.")
   R:Section("Reset")
   R:Button("Tooltip position", "Reset", 96, function()
-    ns.db.anchor = "default"; ns.Anchor.ResetSpot(); window.Refresh(); ns.Print("tooltips are back at the Blizzard (Default) spot.")
-  end, "Tooltips back at the Blizzard (Default) spot.")
+    ns.db.anchor = "default"; ns.Anchor.ResetSpot(); window.Refresh(); ns.Print("tooltips are back at the Blizzard spot.")
+  end, "Tooltips back at the Blizzard spot.")
 end
 
 local function BuildWindow()
   window = UI.Settings({ name = "JustTheTooltipOptionsWindow", title = "Just the Tooltip!",
     bug = function() ns.ShowBugReport() end,
     pages = {
-      { "Position", "Where tooltips go: the Blizzard (Default) spot, your cursor, or your own spot.", PagePosition },
+      { "Position", "Where tooltips go: the Blizzard spot, your cursor, or your own spot.", PagePosition },
       { "Look", "The tooltip's style, border colours and size.", PageLook },
       { "Show", "What's added to tooltips, and when they hide.", PageShow },
       { "Lines", "Where each line shows, their order on items, and more detail.", PageLines },
@@ -233,10 +233,10 @@ local function BugReport()
   table.sort(hooks)
   L[#L + 1] = "hooks: " .. (#hooks > 0 and table.concat(hooks, ", ") or "none")
   L[#L + 1] = "tooltip now: " .. ns.Anchor.DebugLine()
-  local ANCHOR = { default = "the Blizzard (Default) spot", cursor = "follows the cursor", custom = "your own spot" }
+  local ANCHOR = { default = "the Blizzard spot", cursor = "follows the cursor", custom = "your own spot" }
   return table.concat(L, " // "), {
     { "Interface\\Icons\\INV_Misc_Map_01", "Position", ANCHOR[db.anchor] or tostring(db.anchor) },
-    { "Interface\\Icons\\INV_Misc_Gem_Pearl_04", "Look", db.look == "blizzard" and "Blizzard (Default)" or "Just the Tooltip!'s" },
+    { "Interface\\Icons\\INV_Misc_Gem_Pearl_04", "Look", db.look == "blizzard" and "Blizzard" or "Just the Tooltip!'s" },
     { "Interface\\Icons\\INV_Misc_Book_09", "Gear sources", db.sources and (srcOk and "on" or "on, addon missing") or "off" },
     { "Interface\\Icons\\Ability_Warrior_BattleShout", "Hide in combat", yes(db.combatHide) },
   }

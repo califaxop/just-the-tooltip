@@ -401,7 +401,7 @@ local function OnDefaultAnchor(tip, parent)
     driver:Show()
   end
   local r = Rec()
-  if r then r.place = "the Blizzard (Default) spot" end
+  if r then r.place = "the Blizzard spot" end
   if mode == "cursor" and (ns.db.scope == "all" or InWorld(parent)) then
     if r then r.place = "following the cursor" end
     S.following = true
