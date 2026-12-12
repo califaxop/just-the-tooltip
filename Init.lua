@@ -84,7 +84,7 @@ function ns.CompatLines()
   local names = {}
   for tip in pairs(ns.Look.adopted) do names[#names + 1] = ns.Safe(tip.GetName, tip) or "?" end
   table.sort(names)
-  L[#L + 1] = format("look: %s style; styled tooltips: %s", ns.db.look == "addon" and "JTT" or "Blizzard's", table.concat(names, ", "))
+  L[#L + 1] = format("look: %s style; styled tooltips: %s", ns.db.look == "addon" and "JTT" or "Blizzard (Default)", table.concat(names, ", "))
   -- (2.0.0) the versions of the addons JTT works with, as they report them
   local meta = ns.Facts.Resolve("C_AddOns.GetAddOnMetadata|GetAddOnMetadata")
   local ver = {}
@@ -127,7 +127,7 @@ SlashCmdList.JUSTTHETOOLTIP = function(msg)
   elseif cmd == "trace" then
     ns.Anchor.ToggleTrace()
   elseif cmd == "reset" then
-    ns.db.anchor = "default"; ns.Anchor.ResetSpot(); ns.Print("tooltips are back at the game's spot.")
+    ns.db.anchor = "default"; ns.Anchor.ResetSpot(); ns.Print("tooltips are back at the Blizzard (Default) spot.")
   else
     local ok, e = pcall(ns.OpenOptions)
     if not ok then ns.Print("settings error: " .. tostring(e)) end

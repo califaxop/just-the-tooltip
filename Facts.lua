@@ -201,7 +201,7 @@ end
 ---------------------------------------------------------------------------
 local DOCS = "Verified by documentation"
 F.APIS = {
-  { "TooltipDataProcessor.AddTooltipPostCall", "lines after the game's", VERIFIED },
+  { "TooltipDataProcessor.AddTooltipPostCall", "lines after Blizzard's", VERIFIED },
   { "GameTooltip_SetDefaultAnchor", "the cursor, your spot", VERIFIED },
   { "C_TooltipInfo.GetWorldCursor", "world tooltips that stayed up", VERIFIED },
   { "GetMouseFoci|GetMouseFocus", "the mouse onto the interface", VERIFIED },

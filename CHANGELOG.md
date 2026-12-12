@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.3
+
+- We've called Blizzard's tooltip spot and look Blizzard (Default) in the settings and chat, rather than "the game's" (Position: Blizzard (Default) (bottom right); Look: Style: Blizzard (Default); Lines: the Blizzard (Default) column).
+
 ## 2.1.2
 
 - We've fixed Spell IDs and Item IDs missing on macros on your action bars: a macro's tooltip now shows the ID of the spell or item it casts or uses.
@@ -11,7 +15,7 @@
 
 ## 2.1.0
 
-- A new settings window in the game's own Settings design, the same with any UI installed: the pages down the left (Position, Look, Show, Lines, Profiles, Status), gold setting names with the game's checkboxes, sliders (with arrows) and buttons, white section headings, a search box that jumps to any setting. Hover a setting for what it does.
+- A new settings window in Blizzard's own Settings design, the same with any UI installed: the pages down the left (Position, Look, Show, Lines, Profiles, Status), gold setting names with Blizzard's checkboxes, sliders (with arrows) and buttons, white section headings, a search box that jumps to any setting. Hover a setting for what it does.
 - Position: the cursor and own-spot settings grey out when they don't apply (they were hidden).
 - The Bugs & Feedback window matches it.
 - JTT style on the tooltip itself still follows FlareUI and EllesmereUI.
@@ -45,7 +49,7 @@ milestones (not published); 2.0.0 is all of them, plus Milestone 6:
 
 ## 1.9.0 (Milestone 4: customization and presentation; test build)
 
-- New in the settings: choose where each line shows: on the game's tooltip, on chat links, on
+- New in the settings: choose where each line shows: on Blizzard's tooltip, on chat links, on
   comparisons (Item ID, Spell ID, Item level, Where gear comes from). Everything is on as before
   until you change it.
 - Put the lines on items in your own order (Up / Down).
